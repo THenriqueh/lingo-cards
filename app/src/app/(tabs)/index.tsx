@@ -5,7 +5,7 @@ import { Icon, Text } from 'react-native-paper';
 import { useBaralhos, useEstatisticas, useSessoes } from '@/api/hooks';
 import { CurvaSerrote } from '@/components/CurvaSerrote';
 import { Entrada } from '@/components/Entrada';
-import { Erro } from '@/components/Estados';
+import { Carregando, Erro } from '@/components/Estados';
 import { Lingo } from '@/components/Lingo';
 import { Tela } from '@/components/Tela';
 import { Cartao, RotuloSecao, TileBandeira } from '@/components/ui';
@@ -78,19 +78,32 @@ export default function Inicio() {
     };
   }
 
+  const cabecalho = (
+  <Entrada style={styles.topo}>
+    <View style={{ flex: 1 }}>
+      <Text style={styles.data}>{dataCurta()}</Text>
+      <Text style={styles.ola}>Oi, {primeiroNome}</Text>
+    </View>
+    <Pressable style={styles.avatar} onPress={() => router.push('/conta')} accessibilityLabel="Conta">
+      <Text style={styles.avatarLetra}>{inicial}</Text>
+    </Pressable>
+  </Entrada>
+  );
+
+  // Sem dados do servidor, mostra só o erro (ou o carregando) — nada de "crie seu primeiro baralho" por engano.
+  const erro = estatisticas.error ?? baralhos.error;
+  if (erro || baralhos.isPending || estatisticas.isPending) {
+    return (
+      <Tela semCabecalho gap={10} atualizando={false} aoAtualizar={recarregar}>
+        {cabecalho}
+        {erro ? <Erro erro={erro} aoTentarDeNovo={recarregar} /> : <Carregando />}
+      </Tela>
+    );
+  }
+
   return (
     <Tela semCabecalho gap={10} atualizando={estatisticas.isRefetching} aoAtualizar={recarregar}>
-      <Entrada style={styles.topo}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.data}>{dataCurta()}</Text>
-          <Text style={styles.ola}>Oi, {primeiroNome}</Text>
-        </View>
-        <Pressable style={styles.avatar} onPress={() => router.push('/conta')} accessibilityLabel="Conta">
-          <Text style={styles.avatarLetra}>{inicial}</Text>
-        </Pressable>
-      </Entrada>
-
-      {estatisticas.isError ? <Erro erro={estatisticas.error} aoTentarDeNovo={recarregar} /> : null}
+      {cabecalho}
 
       <Entrada indice={1}>
         <Pressable onPress={hero.aoPressionar} style={styles.hero} onLayout={(ev) => setLarguraCurva(ev.nativeEvent.layout.width - 36)}>
