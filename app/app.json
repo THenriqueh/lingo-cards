@@ -34,11 +34,30 @@
           "imageWidth": 120
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c4b29c00-6f3a-46a3-9350-70facb6d8f9d"
+      }
+    },
+    "runtimeVersion": "exposdk:58.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/c4b29c00-6f3a-46a3-9350-70facb6d8f9d"
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ]
   }
 }
